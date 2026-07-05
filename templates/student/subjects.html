@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ stage.name }}{% endblock %}
+{% block content %}
+<div class="breadcrumb-box">
+    <a href="{{ url_for('main.home') }}">المراحل</a> / <strong>{{ stage.name }}</strong>
+</div>
+
+<h3 class="mb-4">مواد {{ stage.name }}</h3>
+<div class="row g-3">
+    {% for subject in stage.subjects %}
+    <div class="col-md-4">
+        <a href="{{ url_for('main.view_subject', subject_id=subject.id) }}" class="text-decoration-none">
+            <div class="card card-hover h-100 text-center p-3">
+                <div class="fs-1">📘</div>
+                <div class="card-body">
+                    <h5 class="card-title text-dark">{{ subject.name }}</h5>
+                    <p class="text-muted mb-0">{{ subject.chapters|length }} فصل</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% else %}
+    <p class="text-muted">لا توجد مواد بعد في هذه المرحلة.</p>
+    {% endfor %}
+</div>
+{% endblock %}

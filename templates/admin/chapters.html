@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}إدارة فصول {{ subject.name }}{% endblock %}
+{% block content %}
+<div class="breadcrumb-box">
+    <a href="{{ url_for('admin.dashboard') }}">لوحة التحكم</a> /
+    <a href="{{ url_for('admin.manage_subjects', stage_id=subject.stage_id) }}">{{ subject.stage.name }}</a> /
+    <strong>{{ subject.name }}</strong>
+</div>
+
+<div class="card p-4 mb-4">
+    <h5 class="mb-3">إضافة فصل جديد إلى {{ subject.name }}</h5>
+    <form method="POST" action="{{ url_for('admin.add_chapter', subject_id=subject.id) }}" class="row g-2">
+        <div class="col-md-6">
+            <input type="text" name="name" class="form-control" placeholder="اسم الفصل" required>
+        </div>
+        <div class="col-md-3">
+            <input type="number" name="order" class="form-control" placeholder="ترتيب العرض" value="0">
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">إضافة</button>
+        </div>
+    </form>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered bg-white align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>اسم الفصل</th>
+                <th>الترتيب</th>
+                <th>عدد الملفات</th>
+                <th style="width: 320px;">إجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for chapter in subject.chapters %}
+            <tr>
+                <form method="POST" action="{{ url_for('admin.edit_chapter', chapter_id=chapter.id) }}">
+                <td><input type="text" name="name" value="{{ chapter.name }}" class="form-control form-control-sm"></td>
+                <td><input type="number" name="order" value="{{ chapter.order }}" class="form-control form-control-sm" style="width:80px"></td>
+                <td>{{ chapter.files|length }}</td>
+                <td class="d-flex gap-2">
+                    <button type="submit" class="btn btn-sm btn-outline-primary">حفظ</button>
+                </form>
+                    <a href="{{ url_for('admin.manage_files', chapter_id=chapter.id) }}" class="btn btn-sm btn-outline-secondary">إدارة الملفات</a>
+                    <form method="POST" action="{{ url_for('admin.delete_chapter', chapter_id=chapter.id) }}"
+                          onsubmit="return confirm('هل أنت متأكد من حذف هذا الفصل؟');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">حذف</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center text-muted">لا توجد فصول بعد.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

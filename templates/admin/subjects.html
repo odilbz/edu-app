@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}إدارة مواد {{ stage.name }}{% endblock %}
+{% block content %}
+<div class="breadcrumb-box">
+    <a href="{{ url_for('admin.dashboard') }}">لوحة التحكم</a> / <strong>{{ stage.name }}</strong>
+</div>
+
+<div class="card p-4 mb-4">
+    <h5 class="mb-3">إضافة مادة جديدة إلى {{ stage.name }}</h5>
+    <form method="POST" action="{{ url_for('admin.add_subject', stage_id=stage.id) }}" class="row g-2">
+        <div class="col-md-6">
+            <input type="text" name="name" class="form-control" placeholder="اسم المادة (مثال: الرياضيات)" required>
+        </div>
+        <div class="col-md-3">
+            <input type="number" name="order" class="form-control" placeholder="ترتيب العرض" value="0">
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">إضافة</button>
+        </div>
+    </form>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered bg-white align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>اسم المادة</th>
+                <th>الترتيب</th>
+                <th>عدد الفصول</th>
+                <th style="width: 320px;">إجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for subject in stage.subjects %}
+            <tr>
+                <form method="POST" action="{{ url_for('admin.edit_subject', subject_id=subject.id) }}">
+                <td><input type="text" name="name" value="{{ subject.name }}" class="form-control form-control-sm"></td>
+                <td><input type="number" name="order" value="{{ subject.order }}" class="form-control form-control-sm" style="width:80px"></td>
+                <td>{{ subject.chapters|length }}</td>
+                <td class="d-flex gap-2">
+                    <button type="submit" class="btn btn-sm btn-outline-primary">حفظ</button>
+                </form>
+                    <a href="{{ url_for('admin.manage_chapters', subject_id=subject.id) }}" class="btn btn-sm btn-outline-secondary">إدارة الفصول</a>
+                    <form method="POST" action="{{ url_for('admin.delete_subject', subject_id=subject.id) }}"
+                          onsubmit="return confirm('هل أنت متأكد من حذف هذه المادة؟');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">حذف</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center text-muted">لا توجد مواد بعد.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

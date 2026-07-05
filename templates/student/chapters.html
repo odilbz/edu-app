@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ subject.name }}{% endblock %}
+{% block content %}
+<div class="breadcrumb-box">
+    <a href="{{ url_for('main.home') }}">المراحل</a> /
+    <a href="{{ url_for('main.view_stage', stage_id=subject.stage_id) }}">{{ subject.stage.name }}</a> /
+    <strong>{{ subject.name }}</strong>
+</div>
+
+<h3 class="mb-4">فصول مادة {{ subject.name }}</h3>
+<div class="list-group">
+    {% for chapter in subject.chapters %}
+    <a href="{{ url_for('main.view_chapter', chapter_id=chapter.id) }}"
+       class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+        <span>📖 {{ chapter.name }}</span>
+        <span class="badge bg-primary rounded-pill">{{ chapter.files|length }} ملف</span>
+    </a>
+    {% else %}
+    <p class="text-muted">لا توجد فصول بعد في هذه المادة.</p>
+    {% endfor %}
+</div>
+{% endblock %}

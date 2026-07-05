@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}لوحة التحكم{% endblock %}
+{% block content %}
+<h3 class="mb-4">لوحة التحكم</h3>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-center p-3"><h4>{{ stats.stages }}</h4><p class="text-muted mb-0">مراحل</p></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center p-3"><h4>{{ stats.subjects }}</h4><p class="text-muted mb-0">مواد</p></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center p-3"><h4>{{ stats.chapters }}</h4><p class="text-muted mb-0">فصول</p></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center p-3"><h4>{{ stats.files }}</h4><p class="text-muted mb-0">ملفات PDF</p></div>
+    </div>
+</div>
+
+<div class="card p-4 mb-4">
+    <h5 class="mb-3">إضافة مرحلة دراسية جديدة</h5>
+    <form method="POST" action="{{ url_for('admin.add_stage') }}" class="row g-2">
+        <div class="col-md-6">
+            <input type="text" name="name" class="form-control" placeholder="اسم المرحلة (مثال: السنة الأولى ثانوي)" required>
+        </div>
+        <div class="col-md-3">
+            <input type="number" name="order" class="form-control" placeholder="ترتيب العرض" value="0">
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">إضافة</button>
+        </div>
+    </form>
+</div>
+
+<h5 class="mb-3">المراحل الحالية</h5>
+<div class="table-responsive">
+    <table class="table table-bordered bg-white align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>الاسم</th>
+                <th>الترتيب</th>
+                <th>عدد المواد</th>
+                <th style="width: 320px;">إجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for stage in stages %}
+            <tr>
+                <form method="POST" action="{{ url_for('admin.edit_stage', stage_id=stage.id) }}">
+                <td><input type="text" name="name" value="{{ stage.name }}" class="form-control form-control-sm"></td>
+                <td><input type="number" name="order" value="{{ stage.order }}" class="form-control form-control-sm" style="width:80px"></td>
+                <td>{{ stage.subjects|length }}</td>
+                <td class="d-flex gap-2">
+                    <button type="submit" class="btn btn-sm btn-outline-primary">حفظ</button>
+                </form>
+                    <a href="{{ url_for('admin.manage_subjects', stage_id=stage.id) }}" class="btn btn-sm btn-outline-secondary">إدارة المواد</a>
+                    <form method="POST" action="{{ url_for('admin.delete_stage', stage_id=stage.id) }}"
+                          onsubmit="return confirm('هل أنت متأكد من حذف هذه المرحلة وكل ما يتبعها؟');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">حذف</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center text-muted">لا توجد مراحل بعد.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

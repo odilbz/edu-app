@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}المراحل الدراسية{% endblock %}
+{% block content %}
+<h3 class="mb-4">اختر المرحلة الدراسية</h3>
+<div class="row g-3">
+    {% for stage in stages %}
+    <div class="col-md-4">
+        <a href="{{ url_for('main.view_stage', stage_id=stage.id) }}" class="text-decoration-none">
+            <div class="card card-hover h-100 text-center p-3">
+                <div class="fs-1">🎓</div>
+                <div class="card-body">
+                    <h5 class="card-title text-dark">{{ stage.name }}</h5>
+                    <p class="text-muted mb-0">{{ stage.subjects|length }} مادة</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% else %}
+    <p class="text-muted">لا توجد مراحل دراسية بعد.</p>
+    {% endfor %}
+</div>
+{% endblock %}

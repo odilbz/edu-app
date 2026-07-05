@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}إدارة ملفات {{ chapter.name }}{% endblock %}
+{% block content %}
+<div class="breadcrumb-box">
+    <a href="{{ url_for('admin.dashboard') }}">لوحة التحكم</a> /
+    <a href="{{ url_for('admin.manage_subjects', stage_id=chapter.subject.stage_id) }}">{{ chapter.subject.stage.name }}</a> /
+    <a href="{{ url_for('admin.manage_chapters', subject_id=chapter.subject_id) }}">{{ chapter.subject.name }}</a> /
+    <strong>{{ chapter.name }}</strong>
+</div>
+
+<div class="card p-4 mb-4">
+    <h5 class="mb-3">رفع ملف PDF جديد إلى {{ chapter.name }}</h5>
+    <form method="POST" action="{{ url_for('admin.add_file', chapter_id=chapter.id) }}"
+          enctype="multipart/form-data" class="row g-2">
+        <div class="col-md-5">
+            <input type="text" name="title" class="form-control" placeholder="عنوان الملف" required>
+        </div>
+        <div class="col-md-4">
+            <input type="file" name="pdf_file" class="form-control" accept="application/pdf" required>
+        </div>
+        <div class="col-md-1">
+            <input type="number" name="order" class="form-control" placeholder="الترتيب" value="0">
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">رفع</button>
+        </div>
+    </form>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered bg-white align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>عنوان الملف</th>
+                <th>تاريخ الرفع</th>
+                <th style="width: 260px;">إجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for file in chapter.files %}
+            <tr>
+                <td>{{ file.title }}</td>
+                <td>{{ file.uploaded_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td class="d-flex gap-2">
+                    <a href="{{ url_for('main.view_pdf', file_id=file.id) }}" target="_blank" class="btn btn-sm btn-outline-secondary">معاينة</a>
+                    <form method="POST" action="{{ url_for('admin.delete_file', file_id=file.id) }}"
+                          onsubmit="return confirm('هل أنت متأكد من حذف هذا الملف؟');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">حذف</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3" class="text-center text-muted">لا توجد ملفات بعد.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

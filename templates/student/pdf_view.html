@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ pdf_file.title }}{% endblock %}
+{% block content %}
+<div class="breadcrumb-box d-flex justify-content-between align-items-center">
+    <div>
+        <a href="{{ url_for('main.view_chapter', chapter_id=pdf_file.chapter_id) }}">&rarr; رجوع إلى الفصل</a>
+    </div>
+    <strong>{{ pdf_file.title }}</strong>
+</div>
+
+<iframe src="{{ url_for('main.serve_pdf', file_id=pdf_file.id) }}" class="pdf-frame"></iframe>
+{% endblock %}
